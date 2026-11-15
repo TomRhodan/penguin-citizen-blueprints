@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "generated": "2026-11-15T11:30:39Z",
+  "channels": {
+    "LIVE": {
+      "latest": "4.10.200.58746",
+      "builds": [
+        {
+          "build": "4.10.200.58746",
+          "path": "LIVE/4.10.200.58746.json",
+          "mission_count": 352,
+          "generated": "2026-11-15T11:30:39Z"
+        }
+      ]
+    }
+  }
+}
