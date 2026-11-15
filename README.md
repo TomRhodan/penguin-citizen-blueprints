@@ -112,6 +112,31 @@ support.
 Older builds are kept rather than replaced: a player who has not patched yet
 still gets data that matches their installation.
 
+### Automatically
+
+A systemd user timer on the maintainer's machine does this unattended. It is
+installed from the main repository:
+
+```bash
+cp penguin-citizen-app/scripts/systemd/penguin-blueprints.{service,timer} ~/.config/systemd/user/
+systemctl --user daemon-reload
+systemctl --user enable --now penguin-blueprints.timer
+```
+
+Every ten minutes it compares `build_manifest.id` against this repository's
+`index.json`. Almost every run does nothing and costs about 40 ms. When a patch
+has landed it waits until the install has settled and Star Citizen is not
+running, extracts, commits and pushes, and raises a desktop notification that
+stays until it is dismissed.
+
+It will not publish output that does not look like a working extraction. The
+extractor refuses when fewer than 100 missions come out, when most of them fail
+the `global.ini` check, when no blueprint resolves at all, or when the mission
+count moved more than 40% against the previous build - the last one being the
+guard against a DataCore layout change that produces plausible-looking but
+wrong data. A refusal exits non-zero, so the run shows up in
+`systemctl --user --failed`, and nothing is written.
+
 ## Licence and the data itself
 
 The repository is GPL-3.0-or-later, matching Penguin Citizen.
